@@ -1,207 +1,312 @@
-/* ==========================================================================
-   Belize Memory Match — Styles
-   Aesthetic: Caribbean reef, deep teal + coral + sand, editorial typography.
-   Students: you do not need to modify this file. Focus on the JS layers.
-   ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;600&display=swap');
-
-/* ---------- Design tokens ------------------------------------------------ */
 :root {
-  --reef-deep:    #0b3b4a;
-  --reef-mid:     #115c6e;
-  --reef-surface: #1a8299;
-  --sand:         #f4ecd8;
-  --sand-warm:    #e8dcc0;
-  --coral:        #e8704a;
-  --coral-bright: #ff8a5c;
-  --hibiscus:     #c9345b;
-  --ink:          #0a1f26;
-  --ink-soft:     #2d4a54;
-  --card-back:    linear-gradient(135deg, #115c6e 0%, #1a8299 60%, #0b3b4a 100%);
-  --card-face:    #fffdf7;
+  --ink:          #0a0a1a;          /* near-black background                 */
+  --ink2:         #131328;          /* slightly lighter panel fill           */
+  --ink3:         #1c1c3c;          /* card back base                        */
 
-  --shadow-sm: 0 1px 2px rgba(10, 31, 38, 0.08);
-  --shadow-md: 0 4px 16px rgba(10, 31, 38, 0.12);
-  --shadow-lg: 0 12px 40px rgba(10, 31, 38, 0.20);
+  --gold:         #f0c040;          /* title / coin gold                     */
+  --gold-dark:    #a07818;          /* shadow of gold                        */
+  --teal:         #28c8a0;          /* matched / success                     */
+  --teal-dark:    #14806a;          /* teal shadow                           */
+  --coral:        #f04860;          /* danger / restart button               */
+  --sky:          #40a8f0;          /* water / sky blue                      */
+  --lavender:     #9878f0;          /* accent / selection                    */
+  --cream:        #f0ead8;          /* text on dark                          */
+  --muted:        #6870a8;          /* dimmed text / labels                  */
 
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+  --c-white:      #f0ead8;
+  --c-black:      #101020;
+  --c-red:        #e83048;
+  --c-orange:     #e87820;
+  --c-yellow:     #f0c040;
+  --c-lime:       #88d030;
+  --c-green:      #20a040;
+  --c-dk-green:   #186030;
+  --c-teal:       #20a888;
+  --c-sky:        #40a8f0;
+  --c-lt-blue:    #80c8f8;
+  --c-navy:       #183060;
+  --c-purple:     #9040c8;
+  --c-pink:       #f05880;
+  --c-lt-pink:    #f8a0b8;
+  --c-tan:        #c8a060;
+  --c-brown:      #784020;
+  --c-dk-brown:   #401808;
+  --c-grey:       #909090;
+  --c-lt-grey:    #c0c8d0;
 
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-body:    'Fraunces', Georgia, serif;
-  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+  /* Typography */
+  --font-title:   'Cinzel', serif;
+  --font-hud:     'Share Tech Mono', monospace;
+
+  /* Spacing / sizing */
+  --radius:       2px;              /* SNES uses very mild rounding          */
+  --border:       2px solid var(--ink);
 }
 
-/* ---------- Reset -------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 button { font: inherit; cursor: pointer; }
 
-/* ---------- Page shell --------------------------------------------------- */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.10) 3px,
+    rgba(0, 0, 0, 0.10) 4px
+  );
+  z-index: 9999;
+}
+
+/* ---------- Body shell ----------------------------------------------------- */
 body {
   min-height: 100vh;
-  font-family: var(--font-body);
-  color: var(--ink);
-  background:
-    radial-gradient(circle at 15% 10%, rgba(26, 130, 153, 0.18), transparent 40%),
-    radial-gradient(circle at 85% 90%, rgba(232, 112, 74, 0.15), transparent 45%),
-    var(--sand);
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(ellipse 120% 60% at 50% 0%,   rgba(64,168,240,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 80%  80% at 80% 100%, rgba(152,120,240,0.07) 0%, transparent 60%),
+    radial-gradient(1px 1px at  12%  8%, rgba(240,234,216,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at  38% 22%, rgba(240,234,216,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at  67%  5%, rgba(240,234,216,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at  83% 15%, rgba(240,234,216,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at  25% 42%, rgba(240,234,216,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at  54% 38%, rgba(240,234,216,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at  91% 35%, rgba(240,234,216,0.2) 0%, transparent 100%);
+  font-family: var(--font-hud);
+  color: var(--cream);
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 2rem 1.5rem;
+  padding: 2rem 1.25rem 3rem;
 }
 
-/* ---------- Header ------------------------------------------------------- */
+/* ---------- Header --------------------------------------------------------- */
 .game-header {
   text-align: center;
-  margin-bottom: 2rem;
-  max-width: 640px;
+  margin-bottom: 1.75rem;
+  position: relative;
+}
+
+.title-wrap {
+  display: inline-block;
+}
+
+.title-eyebrow {
+  display: block;
+  font-family: var(--font-hud);
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
 }
 
 .game-title {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(2.2rem, 5vw, 3.4rem);
-  letter-spacing: -0.02em;
-  margin: 0 0 0.4rem;
-  color: var(--reef-deep);
-  font-variation-settings: 'opsz' 144;
+  font-family: var(--font-title);
+  font-weight: 900;
+  margin: 0 0 0.35rem;
+  line-height: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05em;
+  align-items: center;
 }
 
-.game-title .accent {
-  font-style: italic;
-  font-weight: 400;
-  color: var(--coral);
+.title-belize {
+  font-size: clamp(0.9rem, 3vw, 1.6rem);
+  letter-spacing: 0.45em;
+  color: var(--sky);
+  text-shadow:
+    0  2px 0 #0a4870,
+    0  4px 8px rgba(64,168,240,0.35);
+}
+
+.title-memory {
+  font-size: clamp(1.8rem, 7vw, 3.8rem);
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  text-shadow:
+    2px  2px 0 var(--gold-dark),
+    4px  4px 0 rgba(0,0,0,0.4),
+    0  0 24px rgba(240,192,64,0.3);
+}
+
+.title-match {
+  font-size: clamp(0.9rem, 3vw, 1.6rem);
+  letter-spacing: 0.45em;
+  color: var(--teal);
+  text-shadow:
+    0  2px 0 var(--teal-dark),
+    0  4px 8px rgba(40,200,160,0.3);
 }
 
 .game-subtitle {
   margin: 0;
-  color: var(--ink-soft);
-  font-size: 1.05rem;
-  font-style: italic;
+  font-family: var(--font-hud);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  color: var(--muted);
 }
 
-/* ---------- HUD ---------------------------------------------------------- */
+/* ---------- Main container ------------------------------------------------- */
 .game-main {
   width: 100%;
-  max-width: 900px;
+  max-width: 860px;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
+/* ---------- HUD panel ------------------------------------------------------- */
 .hud {
   display: grid;
-  grid-template-columns: repeat(3, 1fr) auto;
-  gap: 1rem;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 0.75rem;
   align-items: center;
-  padding: 1rem 1.25rem;
-  background: var(--card-face);
-  border: 1px solid rgba(10, 31, 38, 0.08);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
+  padding: 0.85rem 1.25rem;
+  background: linear-gradient(180deg, #1e203e 0%, var(--ink2) 100%);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow:
+    0 0 0 1px rgba(240,192,64,0.15),
+    0  4px 20px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+  position: relative;
+}
+
+.hud::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  border-radius: var(--radius) var(--radius) 0 0;
 }
 
 .hud-stat {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 0.15rem;
 }
 
-.hud-label {
-  font-family: var(--font-mono);
+.hud-center {
+  align-items: center;
+}
+
+.hud-icon {
   font-size: 0.7rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.hud-label {
+  font-size: 0.48rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--ink-soft);
+  color: var(--muted);
 }
 
 .hud-value {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.5rem;
-  color: var(--reef-deep);
+  font-family: var(--font-hud);
+  font-size: 1.4rem;
+  color: var(--cream);
+  line-height: 1;
   font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 8px rgba(240,234,216,0.2);
 }
 
-.btn-restart {
-  background: var(--coral);
-  color: var(--sand);
-  border: none;
-  padding: 0.7rem 1.4rem;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.02em;
-  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
-  box-shadow: var(--shadow-sm);
+/* ---------- Action button -------------------------------------------------- */
+.btn-action {
+  background: linear-gradient(180deg, #d83858 0%, var(--coral) 60%, #a02040 100%);
+  color: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 0.55rem 1rem;
+  font-family: var(--font-hud);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow:
+    0  3px 0 #601020,
+    0  5px 12px rgba(0,0,0,0.4);
+  transition: transform 0.06s, box-shadow 0.06s;
+  white-space: nowrap;
 }
 
-.btn-restart:hover {
-  background: var(--coral-bright);
+.btn-action:hover {
+  background: linear-gradient(180deg, #e84868 0%, #f05070 60%, #b02848 100%);
   transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
+  box-shadow:
+    0  4px 0 #601020,
+    0  6px 16px rgba(0,0,0,0.45);
 }
 
-.btn-restart:active { transform: translateY(0); }
-
-.btn-restart:focus-visible {
-  outline: 3px solid var(--reef-surface);
-  outline-offset: 2px;
+.btn-action:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 #601020, 0 2px 6px rgba(0,0,0,0.4);
 }
 
-/* ---------- Board -------------------------------------------------------- */
+.btn-action:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.btn-icon {
+  margin-right: 0.3em;
+}
+
+/* ---------- Board ---------------------------------------------------------- */
 .board {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 0.6rem;
+  gap: 0.5rem;
   padding: 1rem;
-  background: var(--card-face);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
+  background: linear-gradient(160deg, #141430 0%, #0a0a1e 100%);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow:
+    0 0 0 1px rgba(152,120,240,0.12),
+    0  8px 32px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(255,255,255,0.04),
+    /* Mode 7 — faint perspective gradient at the bottom */
+    inset 0 -60px 60px -40px rgba(64,168,240,0.04);
+  position: relative;
 }
 
-/* ---------- Card (students emit these nodes from the UI layer) ---------- */
-/*
-  Expected card DOM produced by the UI layer:
+/* Corner diamond ornaments — SNES window borders */
+.board::before,
+.board::after {
+  content: '◆';
+  position: absolute;
+  color: rgba(240,192,64,0.25);
+  font-size: 0.6rem;
+  line-height: 1;
+}
+.board::before { top:  0.4rem; left:  0.5rem; }
+.board::after  { bottom: 0.4rem; right: 0.5rem; }
 
-  <button class="card" data-card-id="<id>" type="button">
-    <div class="card-inner">
-      <div class="card-face card-back"></div>
-      <div class="card-face card-front"><span>🦜</span></div>
-    </div>
-  </button>
-
-  Toggle classes on the .card element:
-    - .is-flipped   → card is face-up (shows front via 3D flip)
-    - .is-matched   → card has been matched (front visible with glow)
-*/
-
+/* ---------- Card ----------------------------------------------------------- */
 .card {
-  /* Targeted button reset — do NOT use `all: unset`. */
   appearance: none;
   -webkit-appearance: none;
   background: none;
   border: none;
   padding: 0;
   margin: 0;
-  font: inherit;
-  color: inherit;
   display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
   cursor: pointer;
-  border-radius: var(--radius-sm);
-  /* Perspective must be on the parent of the rotating element. */
-  perspective: 1000px;
+  perspective: 700px;
 }
 
 .card:focus-visible {
-  outline: 3px solid var(--coral);
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 
@@ -210,59 +315,97 @@ body {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform 0.5s cubic-bezier(0.4, 0.0, 0.2, 1);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-.card.is-flipped .card-inner,
-.card.is-matched .card-inner {
+.card.is-flipped  .card-inner,
+.card.is-matched  .card-inner {
   transform: rotateY(180deg);
 }
 
 .card-face {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: var(--radius-sm);
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--shadow-sm);
-  /* Hide the face when it's rotated away from the viewer. */
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  border-radius: var(--radius);
+  border: 1px solid rgba(0,0,0,0.5);
 }
 
-/* ---- BACK (flat light purple, shown by default) ---- */
 .card-back {
-  background: #c7b8e6;
+  background-color: var(--ink3);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(152,120,240,0.07) 0px, rgba(152,120,240,0.07) 1px,
+      transparent 1px, transparent 6px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(64,168,240,0.05) 0px, rgba(64,168,240,0.05) 1px,
+      transparent 1px, transparent 6px
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    inset 0 -1px 0 rgba(0,0,0,0.3),
+    0 2px 8px rgba(0,0,0,0.4);
 }
 
-/* ---- FRONT (rotated 180deg, revealed when .card-inner flips) ---- */
+.card-back::after {
+  content: '◆';
+  font-size: clamp(0.8rem, 2.5vw, 1.4rem);
+  color: rgba(152,120,240,0.35);
+  text-shadow: 0 0 6px rgba(152,120,240,0.5);
+}
+
 .card-front {
-  background: var(--sand);
-  border: 1px solid rgba(10, 31, 38, 0.08);
+  background: linear-gradient(160deg, #1a1a36 0%, var(--ink2) 100%);
   transform: rotateY(180deg);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    inset 0 -1px 0 rgba(0,0,0,0.3),
+    0 2px 8px rgba(0,0,0,0.4);
 }
 
-.card-front span {
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  line-height: 1;
+.card-front svg {
+  width: 78%;
+  height: 78%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 0 4px rgba(240,234,216,0.15));
 }
 
 .card.is-matched .card-front {
-  background: linear-gradient(135deg, #fff8e8 0%, #f9e8c8 100%);
-  box-shadow: 0 0 0 2px var(--coral), var(--shadow-md);
+  background: linear-gradient(160deg, #0c2820 0%, #0a1e18 100%);
+  border-color: var(--teal);
+  box-shadow:
+    0 0 0 1px var(--teal-dark),
+    0 0 12px rgba(40,200,160,0.25),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.card.is-matched .card-front svg {
+  filter: drop-shadow(0 0 6px rgba(40,200,160,0.5));
 }
 
 .card.is-matched { cursor: default; }
 
-/* ---------- Win overlay -------------------------------------------------- */
+@keyframes matched-wash {
+  0%   { background: #1a6050; }
+  100% { background: linear-gradient(160deg, #0c2820 0%, #0a1e18 100%); }
+}
+.card.is-matched .card-front {
+  animation: matched-wash 0.4s ease 0.4s both;
+}
+
+/* ---------- Win overlay ---------------------------------------------------- */
 .win-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(10, 31, 38, 0.75);
+  background: rgba(8, 8, 20, 0.88);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -279,48 +422,147 @@ body {
 }
 
 .win-card {
-  background: var(--card-face);
+  background: linear-gradient(160deg, #1e203e 0%, var(--ink2) 100%);
+  border: 1px solid rgba(240,192,64,0.3);
+  border-radius: var(--radius);
   padding: 2.5rem 3rem;
-  border-radius: var(--radius-lg);
   text-align: center;
-  box-shadow: var(--shadow-lg);
-  max-width: 420px;
-  animation: win-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  max-width: 440px;
+  width: 90%;
+  box-shadow:
+    0 0 0 1px rgba(240,192,64,0.1),
+    0 0 40px rgba(240,192,64,0.1),
+    0 24px 64px rgba(0,0,0,0.7),
+    inset 0 1px 0 rgba(255,255,255,0.07);
+  animation: win-entrance 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  position: relative;
 }
 
-@keyframes win-rise {
-  from { transform: translateY(20px) scale(0.95); opacity: 0; }
-  to   { transform: translateY(0) scale(1); opacity: 1; }
+/* gold top line */
+.win-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
-.win-card h2 {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.8rem;
-  color: var(--reef-deep);
-  margin: 0 0 0.5rem;
+@keyframes win-entrance {
+  from { transform: translateY(28px) scale(0.94); opacity: 0; }
+  to   { transform: translateY(0)    scale(1);    opacity: 1; }
+}
+
+.win-stars {
+  font-size: 1.4rem;
+  color: var(--gold);
+  text-shadow: 0 0 10px rgba(240,192,64,0.6);
+  letter-spacing: 0.3em;
+  margin-bottom: 0.6rem;
+  animation: star-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes star-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+.win-title {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: clamp(1.2rem, 4vw, 1.8rem);
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  text-shadow:
+    2px 2px 0 var(--gold-dark),
+    0 0 20px rgba(240,192,64,0.4);
+  margin: 0 0 0.3rem;
+}
+
+.win-sub {
+  font-family: var(--font-hud);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin: 0 0 1.5rem;
 }
 
 .win-stats {
-  font-family: var(--font-mono);
-  color: var(--ink-soft);
-  margin: 0 0 1.5rem;
-  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 0 0 2rem;
 }
 
-/* ---------- Footer ------------------------------------------------------- */
+.win-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.win-stat-label {
+  font-size: 0.5rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.win-stat-val {
+  font-family: var(--font-hud);
+  font-size: 1.6rem;
+  color: var(--teal);
+  text-shadow: 0 0 10px rgba(40,200,160,0.4);
+  font-variant-numeric: tabular-nums;
+}
+
+.win-divider {
+  color: rgba(240,192,64,0.3);
+  font-size: 1rem;
+}
+
+.btn-play-again {
+  background: linear-gradient(180deg, #30c890 0%, var(--teal) 60%, #14806a 100%);
+  box-shadow:
+    0 3px 0 #0a5040,
+    0 5px 12px rgba(0,0,0,0.4);
+}
+
+.btn-play-again:hover {
+  background: linear-gradient(180deg, #38e0a0 0%, #30c890 60%, #1a9878 100%);
+  box-shadow:
+    0 4px 0 #0a5040,
+    0 6px 16px rgba(0,0,0,0.45);
+}
+
+.btn-play-again:active {
+  box-shadow: 0 0 0 #0a5040, 0 2px 6px rgba(0,0,0,0.4);
+}
+
+/* ---------- Footer --------------------------------------------------------- */
 .game-footer {
   margin-top: 2rem;
-  color: var(--ink-soft);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
+  font-family: var(--font-hud);
+  font-size: 0.52rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.6;
 }
 
-/* ---------- Responsive --------------------------------------------------- */
+/* ---------- Responsive ----------------------------------------------------- */
 @media (max-width: 640px) {
-  .hud { grid-template-columns: repeat(3, 1fr); }
-  .btn-restart { grid-column: 1 / -1; }
-  .board { gap: 0.4rem; padding: 0.6rem; }
-  .card-front span { font-size: 1.4rem; }
+  .hud {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+  .btn-action {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+  .board {
+    gap: 0.3rem;
+    padding: 0.6rem;
+  }
 }

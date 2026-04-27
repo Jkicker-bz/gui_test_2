@@ -4,16 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Belize Memory Match — CMPS2212</title>
+
+  <!-- Google Fonts: Cinzel for the title (SNES RPG feel), Share Tech Mono for HUD readouts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css" />
-  <script type="module" src="js/main.js"></script>
 </head>
 <body>
+
+  <!-- ======================================================================
+       index.html — READ ONLY. Do not modify.
+       All rendered values are written by the UI layer (ui.js).
+       ====================================================================== -->
+
+  <div class="scanlines" aria-hidden="true"></div>
+
   <header class="game-header">
-    <h1 class="game-title">Belize <span class="accent">Memory</span> Match</h1>
-    <p class="game-subtitle">Find all 18 pairs hidden across the reef.</p>
+    <div class="title-wrap">
+      <span class="title-eyebrow">&#9670; CMPS2212 &#9670;</span>
+      <h1 class="game-title">
+        <span class="title-belize">BELIZE</span>
+        <span class="title-memory">MEMORY</span>
+        <span class="title-match">MATCH</span>
+      </h1>
+      <p class="game-subtitle">Discover the hidden creatures of the reef</p>
+    </div>
   </header>
 
   <main class="game-main">
+
     <!--
       HUD panel — rendered values are written by the UI layer.
       The service layer emits events; the UI layer reads the service's
@@ -22,19 +42,22 @@
     -->
     <section class="hud" aria-label="Game status">
       <div class="hud-stat">
-        <span class="hud-label">Moves</span>
-        <span class="hud-value" data-role="moves">0</span>
+        <span class="hud-icon">&#9876;</span>
+        <span class="hud-label">MOVES</span>
+        <span class="hud-value" data-role="moves">000</span>
       </div>
-      <div class="hud-stat">
-        <span class="hud-label">Time</span>
+      <div class="hud-stat hud-center">
+        <span class="hud-icon">&#9201;</span>
+        <span class="hud-label">TIME</span>
         <span class="hud-value" data-role="timer">0:00</span>
       </div>
       <div class="hud-stat">
-        <span class="hud-label">Matched</span>
-        <span class="hud-value" data-role="matched">0 / 18</span>
+        <span class="hud-icon">&#9670;</span>
+        <span class="hud-label">PAIRS</span>
+        <span class="hud-value" data-role="matched">00 / 18</span>
       </div>
-      <button type="button" class="btn-restart" data-role="restart">
-        New Game
+      <button type="button" class="btn-action" data-role="restart">
+        <span class="btn-icon">&#8635;</span> NEW GAME
       </button>
     </section>
 
@@ -51,21 +74,32 @@
     <!-- Win overlay — UI layer toggles the .is-visible class on 'game:won' -->
     <div class="win-overlay" data-role="win-overlay" aria-hidden="true">
       <div class="win-card">
-        <h2>Ajay! You matched every pair.</h2>
-        <p class="win-stats">
-          <span data-role="win-moves">0</span> moves
-          &middot;
-          <span data-role="win-time">0:00</span>
-        </p>
-        <button type="button" class="btn-restart" data-role="play-again">
-          Play Again
+        <div class="win-stars" aria-hidden="true">&#9733; &#9733; &#9733;</div>
+        <h2 class="win-title">STAGE CLEAR!</h2>
+        <p class="win-sub">All 18 pairs discovered</p>
+        <div class="win-stats">
+          <div class="win-stat">
+            <span class="win-stat-label">MOVES</span>
+            <span class="win-stat-val" data-role="win-moves">0</span>
+          </div>
+          <div class="win-divider">&#9670;</div>
+          <div class="win-stat">
+            <span class="win-stat-label">TIME</span>
+            <span class="win-stat-val" data-role="win-time">0:00</span>
+          </div>
+        </div>
+        <button type="button" class="btn-action btn-play-again" data-role="play-again">
+          &#9654; PLAY AGAIN
         </button>
       </div>
     </div>
+
   </main>
 
   <footer class="game-footer">
-    <small>CMPS2212 &middot; University of Belize &middot; Observer Pattern (Stew Cashew)</small>
-  </footer> 
+    <small>CMPS2212 &middot; University of Belize &middot; Observer Pattern &mdash; Stew Cashew</small>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
